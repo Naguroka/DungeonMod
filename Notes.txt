@@ -1,0 +1,320 @@
+## Core Concept Built on Fabric 1.20.1
+
+The Dungeon of Oppression is a world-unique, server-wide progression dungeon designed to apply constant, unavoidable pressure on all players until it is conquered. Its presence is anchored in the overworld by a massive, ominous tower that serves as both a visual warning and the source of a global oppression effect. While the tower is largely cosmetic, the dungeon itself exists across multiple specialized dimensions accessed through portals hidden within the dungeon’s entry floors. The dungeon consists of 100 ascending floors and 100 descending secret floors, ending in the defeat of the demon king Ashmedai and the destruction of the Dungeon Heart.
+
+Only one Dungeon of Oppression can exist per world. Its location is fixed at world creation, spawning approximately ten chunks from the world origin. Until the Dungeon Heart is destroyed, the dungeon weakens the world every night by permanently draining player health, forcing long-term planning, cooperation, and eventual confrontation.
+## Dungeon Structure & Dimension Logic
+
+The dungeon does not exist as a single physical structure. Instead, dungeon progression is handled through dimension traversal. Floors are conceptual and are divided into **two distinct dimension types: mob floor dimensions and boss floor dimensions**, allowing each to be customized independently for difficulty, mechanics, and atmosphere.
+
+Mob floor dimensions represent the connective tissue of the dungeon. These floors contain combat encounters, puzzles, traps, and loot, and are grouped by tier (for example, floors 1–9, 11–19, etc.). Enemy composition is additive: each new tier introduces additional mob types and mechanics while retaining all previous ones. Mobs inherit weakened or partial versions of the mechanics associated with the next boss, acting as training encounters that gradually acclimate players to upcoming challenges.
+
+Boss floor dimensions are isolated, handcrafted arenas designed for a single boss encounter. Boss floors exist on floors 10, 20, 30, through 100, as well as floors -10, -20, -30, through -100, for a total of 20 floor bosses. Floor -1 is reserved for the Dungeon Guardian, which acts as a skill filter and warning rather than a traditional progression boss. Each boss floor is thematically and mechanically unique, drawing inspiration from Jewish, biblical, and Greek mythology. Bosses do not respawn naturally once defeated and permanently unlock further progression unless revived using a rare respawn totem.
+## Progression, Keys, and the Secret Dungeon
+
+Dungeon progression is strictly linear. Players must defeat a boss to unlock the next tier of mob floors and the following boss floor. Portals or elevator systems enforce progression rules and prevent skipping encounters.
+
+The **Secret Dungeon** (floors -1 to -100) is gated by a unique key dropped by the 100th floor boss. This key unlocks a hidden block located on floor 1 of the dungeon, which functions as a concealed portal into the negative floors. Floor -1 contains the Dungeon Guardian, whose purpose is not to block progression permanently, but to test player readiness and foreshadow the extreme difficulty of the secret dungeon. Floors -2 to -100 follow the same structure as the upper dungeon, containing mob floors and boss floors every tenth level.
+## Dungeon Heart & World State
+
+The Dungeon Heart exists only on floor -100 alongside Ashmedai. It is the source of the dungeon’s global oppression effect and cannot move or respawn. The Dungeon Heart tracks all player damage dealt to it. When destroyed, the dungeon enters a conquered state: all dungeon portals are disabled, the overworld tower becomes inert and visually ruined, the permanent heart decay effect ends globally, and a server-wide announcement names all players or parties who contributed to its defeat within a defined timeframe.
+## Loot Systems & Regeneration
+
+Each dungeon tier has assigned loot tables for standard chests, secret chests, and boss rewards. **Chest loot regenerates every Minecraft day**, resetting entirely based on the floor’s loot tables so that each run is fresh and viable for new adventurers. Mob loot does not regenerate dynamically; mobs always drop the loot associated with the floor on which they spawned. Boss loot is unique and only drops again if the boss is manually respawned using a respawn totem.
+## Oppression Aura & Permanent Hearts
+
+As long as the Dungeon Heart remains alive, all players are subjected to a nightly permanent heart decay effect based on their distance from the dungeon’s overworld anchor. Players closest to the dungeon lose the most hearts per night, with the effect diminishing over distance but never fully disappearing. Permanent hearts represent a player’s true maximum health and cannot be restored through normal regeneration.
+
+Permanent hearts can only be restored by consuming enchanted golden apples, each restoring one permanent heart up to a natural cap of ten. Certain relics and secret merchants allow players to exceed this cap. If a player’s permanent hearts reach zero due to oppression, they are sent to Purgatory.
+## Death Rules, Totems, Churches, and Purgatory
+
+Totems of Undying function normally for combat death but **do not protect against oppression death**. If a player dies while carrying a Totem of Undying, the totem prevents death, but the player’s permanent hearts are set to two, as if they had died and respawned, without being sent to a church.
+
+If a player dies due to dungeon-related causes without a totem, they respawn at a special church structure located in a ring between 1500 and 2000 blocks from the dungeon center, with only two permanent hearts remaining.
+
+If a player’s permanent hearts are reduced to zero by oppression, they are sent to **Purgatory**, a surreal ghost-like dimension where they cannot take damage, cannot place or break blocks, and are ignored by mobs. Players float freely through distorted, overlapping architecture and can only interact with doors and chests. Escape is only possible by finding and consuming an enchanted golden apple, after which the player returns to the overworld at a church with one permanent heart.
+## Items
+* Black Market Merchant 
+	* Heart Relic (increases max hearts without regard for max heart cap)
+* Potions (craftable/brewable)
+	* recall (when consumed, teleports you back to your respawn point. no splash available)
+		* recipe: awkward potion -> phantom membrane (slow fall) -> eye of ender 
+	* 
+
+# Boss Design Philosophy (Important)
+
+Each boss teaches **one core lesson** that is required for all future fights.  
+Bosses never invalidate previous lessons — they **stack**.
+
+The player journey looks like this:
+1. **Positioning**
+2. **Information clarity**
+3. **Timing & restraint**
+4. **Resource management**
+5. **Environmental awareness**
+6. **Pattern recognition**
+7. **Adaptation under pressure**
+8. **Deception & false data**
+9. **Punishment for greed**
+10. **Mastery under chaos**
+Secret dungeon bosses assume **competence**, not learning.
+# UPPER DUNGEON (Floors 10–100)
+
+## Floor 10 - Goliath, Trial of Might
+
+**Lesson:** _Positioning matters more than damage_
+### Boss Moveset
+- **Crushing Advance**  
+    Slow forward walk; anything in front is launched violently backward.
+- **Ground Rend**  
+    Slams ground, sending linear shockwaves.
+- **Pillar Break**  
+    Destroys arena pillars; fewer safe spots over time.
+### Why This Boss Exists
+Teaches:
+- Knockback awareness
+- Using space intelligently
+- Not face-tanking
+### Floor Mobs (Floors 1–9)
+**Stone Thralls**
+- Deal low damage
+- Massive knockback
+- Easily killed if positioned well
+- Dangerous near edges
+_Knowledge turns them into jokes._
+## Floor 20 — Arachne, Weaver of Fate
+**Lesson:** _Movement denial & crowd control_
+### Boss Moveset
+- **Web Snare**  
+    Slow zones that stack if ignored.
+- **Thread Pull**  
+    Drags players into danger.
+- **Brood Call**  
+    Summons weak adds that block movement.
+### Why This Boss Exists
+Teaches:
+- Don’t panic when slowed
+- Clear adds efficiently
+- Control space, not DPS race
+### Floor Mobs (Floors 11–19)
+**Threadlings**
+- Apply extreme slowness
+- Die in 1–2 hits
+- Dangerous only if ignored
+## Floor 30 — Solomon’s Seal
+**Lesson:** _Patience & timing over aggression_
+### Boss Moveset
+- **Rotating Seals**  
+    Only one seal allows damage.
+- **Seal Reversal**  
+    Attacking wrong seal reflects damage.
+- **Binding Word**  
+    Briefly locks movement if player attacks incorrectly.
+### Why This Boss Exists
+
+Teaches:
+- Reading visual cues
+- Waiting for the correct moment
+- Not spamming attacks
+### Floor Mobs (Floors 21–29)
+**Bound Sentinels**
+- Immune unless glowing rune is active
+- Wrong timing causes self-damage
+## Floor 40 — Minos, Judge of the Damned
+**Lesson:** _Your behavior is tracked_
+### Boss Moveset
+- **Judgment Phase**  
+    Punishes recent actions:
+    - Took lots of damage → bleed
+    - Over-moved → exhaustion
+    - Hoarded healing → curse
+- **Verdict Slam**  
+    Stronger based on “guilt”
+### Why This Boss Exists
+Teaches:
+- Awareness of your own habits
+- Consequences over time
+### Floor Mobs (Floors 31–39)
+**Verdict Shades**
+- Apply debuffs based on how player fights them
+- Easy if approached carefully
+## Floor 50 — Abaddon, Angel of Destruction
+**Lesson:** _Resource management_
+### Boss Moveset
+- **Entropy Waves**  
+    Arena-wide damage pulses
+- **Ruin Mark**  
+    Healing reduces max HP temporarily
+- **Cataclysm Timer**  
+    Fight escalates if dragged out
+### Why This Boss Exists
+Teaches:
+- When _not_ to heal
+- Planning potion usage
+- Ending fights efficiently
+### Floor Mobs (Floors 41–49)
+**Ruin Wraiths**
+- Healing near them hurts you
+- Weak but punishing if misunderstood
+## Floor 60 — Leviathan, the Coiled Depth
+**Lesson:** _Pattern recognition_
+### Boss Moveset
+- **Dive Cycle**  
+    Emerges in predictable sequence
+- **Tail Sweep**  
+    Always follows a roar cue
+- **Flood Phase**  
+    Water rises in fixed rhythm
+### Why This Boss Exists
+Teaches:
+- Audio/visual pattern reading
+- Calm observation
+### Floor Mobs (Floors 51–59)
+**Deepcoil Serpents**
+- Always attack in the same order
+- Easy once pattern learned
+## Floor 70 — Hecate, Mistress of Crossroads
+**Lesson:** _Decision-making under uncertainty_
+### Boss Moveset
+- **Mirror Split**  
+    Creates false copies
+- **Crossroad Curse**  
+    Forces player to choose paths
+- **Punished Hesitation**  
+    Standing still causes damage
+### Why This Boss Exists
+Teaches:
+- Commit to decisions
+- Movement confidence
+### Floor Mobs (Floors 61–69)
+**Forked Shades**
+- Multiple illusions
+- Only one is real
+- Fake ones do no damage
+## Floor 80 — Samael, the Accuser
+**Lesson:** _Mistakes compound_
+### Boss Moveset
+- **Accusation Marks**  
+    Errors apply stacking debuffs
+- **Prosecution Phase**  
+    Debuffs activate simultaneously
+- **False Mercy**  
+    Appears safe but punishes greed
+### Why This Boss Exists
+Teaches:
+- Clean play matters
+- Avoiding mistakes is more important than recovery
+### Floor Mobs (Floors 71–79)
+**Accuser Wisps**
+- Tiny damage
+- Stack debuffs quickly
+- Kill fast or suffer later
+## Floor 90 — The Nephilim (Twin Boss)
+**Lesson:** _Coordination & balance_
+### Boss Moveset
+- Shared health pool
+- Enrage if separated
+- Alternating vulnerability phases
+### Why This Boss Exists
+Teaches:
+- Multi-target control
+- Synchronization (solo or team)
+### Floor Mobs (Floors 81–89)
+**Halfborn Giants**
+- Buff each other
+- Weak alone
+## Floor 100 — Metatron, the Gatekeeper
+**Lesson:** _Mastery check_
+### Boss Moveset
+- Extreme speed
+- Mixed mechanics from floors 10–90
+- No new ideas — only execution
+### Purpose
+Proves readiness for the secret dungeon.
+Drops **Secret Dungeon Key**.
+# SECRET DUNGEON
+
+## Floor -1 — The Dungeon Guardian
+
+**Lesson:** _You are not ready_
+### Mechanics
+- Near-unavoidable damage
+- Tight DPS and movement checks
+- Intentionally overwhelming
+Not meant to be beaten casually.
+## Floor -10 — Cerberus Unbound
+**Lesson:** _Relentless pressure_
+- No downtime
+- Alternating aggression patterns
+**Mobs:** Triple-headed hounds with staggered attacks.
+## Floor -20 — Belial, Lord of Lies
+**Lesson:** _Information cannot be trusted_
+### Boss Moveset
+- **False Telegraphs**  
+    Safe zones deal damage
+- **UI Corruption**  
+    Fake health / hunger values
+- **Mercy Illusion**  
+    Fake heal pickups
+### Floor Mobs
+**Belial Shadows**
+- Deal 0.5 hearts
+- Randomize heart/hunger visuals (0–2 hearts)
+- Harmless if player ignores UI lies
+## Floor -30 — Thanatos, End of Breath
+**Lesson:** _HP is a resource, not a shield_
+- Executes below thresholds
+- Drains max health temporarily
+
+**Mobs:** Harbingers that kill only if player is low.
+## Floor -40 — The Watchers
+**Lesson:** _You are always seen_
+- Punish hiding
+- Track line of sight
+
+**Mobs:** Eyes that only attack when not looked at.
+## Floor -50 — Mammon, Devourer of Greed
+**Lesson:** _Greed kills_
+- Steals items
+- Consumes dropped loot
+**Mobs:** Gold-hungry mimics that ignore players without valuables.
+## Floor -60 — Erebus, Living Darkness
+**Lesson:** _Trust your senses_
+- Near-total darkness
+- Audio-based cues
+**Mobs:** Silent unless about to strike.
+## Floor -70 — Asmodeus, Prince of Ruin
+**Lesson:** _Corruption spreads_
+- Standing in corruption empowers boss
+- Requires movement discipline
+**Mobs:** Weak but empower others.
+## Floor -80 — The Adversary
+**Lesson:** _You are your own worst enemy_
+- Copies player builds
+- Uses similar tactics
+**Mobs:** Mirror shades mimicking player gear.
+## Floor -90 — Choir of Silence
+**Lesson:** _Adapt without feedback_
+- No sound
+- No UI
+- Minimal particles
+**Mobs:** Telegraph only through motion.
+# FINAL BOSS
+## Floor -100 — Ashmedai & the Dungeon Heart
+**Lesson:** _All of them_
+### Phase Structure
+1. **Ashmedai Alone**  
+    Uses mixed boss abilities
+2. **Heart Awakens**  
+    Reality distortion, corruption
+3. **Combined Phase**  
+    Ashmedai protected by Heart pulses
+4. **Final Collapse**  
+    No UI, minimal sound, pure execution
+
+Every previous lesson is required.
+Defeating the Heart:
+- Ends oppression
+- Collapses dungeon
+- Announces conquerors
+- Frees the world

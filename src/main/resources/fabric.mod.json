@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "id": "dungeonmod",
+  "version": "${version}",
+  "name": "Dungeon of Oppression",
+  "description": "A world-unique, high-pressure progression dungeon.",
+  "authors": ["Antigravity"],
+  "contact": {
+    "homepage": "https://fabricmc.net/",
+    "sources": "https://github.com/FabricMC/fabric-example-mod"
+  },
+  "license": "MIT",
+  "icon": "assets/dungeonmod/icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["com.dungeonmod.DungeonMod"]
+  },
+  "mixins": [
+    "dungeonmod.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.14.21",
+    "minecraft": "~1.20.1",
+    "java": ">=17",
+    "fabric-api": "*"
+  },
+  "suggests": {
+    "another-mod": "*"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "type": "dungeonmod:dungeon_type",
+  "generator": {
+    "type": "minecraft:flat",
+    "settings": {
+      "layers": [
+        {
+          "block": "minecraft:bedrock",
+          "height": 1
+        },
+        {
+            "block": "minecraft:stone",
+            "height": 1
+        }
+      ],
+      "biome": "dungeonmod:dungeon_biome",
+      "lakes": false,
+      "features": true,
+      "structure_overrides": []
+    }
+  }
+}
